@@ -10,7 +10,7 @@
 
   body {
     font-family: 'Lato', sans-serif;
-    background: #fdf6ee;
+    background: #b4d2fa;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -19,13 +19,13 @@
   }
 
   .card {
-    background: #fff9f2;
-    border: 2px solid #e8d5b7;
+    background: #cfe2fc;
+    border: 2px solid #cfe2fc;
     border-radius: 20px;
     padding: 32px 40px;
     text-align: center;
     width: 100%;
-    max-width: 320px;
+    max-width: 250px;
     box-shadow: 0 4px 24px rgba(180,140,90,0.10);
     position: relative;
   }
@@ -42,9 +42,9 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: "Fraunces", serif;
     font-size: 1.05rem;
-    color: #a0693a;
+    color: #042b48;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     margin-bottom: 24px;
@@ -52,10 +52,10 @@
   }
 
   .count-display {
-    font-family: 'Playfair Display', serif;
+    font-family: "Fraunces", serif;
     font-size: 5rem;
     font-weight: 700;
-    color: #5c3b1e;
+    color: #042b48;
     line-height: 1;
     margin-bottom: 6px;
     transition: transform 0.1s ease;
@@ -67,7 +67,7 @@
 
   .label {
     font-size: 0.78rem;
-    color: #c49a6c;
+    color: #042b48;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     margin-bottom: 28px;
@@ -93,7 +93,7 @@
   .btn:active { transform: scale(0.95); }
 
   .btn-main {
-    background: #c97d3a;
+    background: #0a81d0;
     color: #fff;
     padding: 14px 38px;
     font-size: 1rem;
@@ -101,21 +101,21 @@
     box-shadow: 0 3px 12px rgba(180,100,40,0.22);
     flex: 1;
   }
-  .btn-main:hover { background: #b56828; box-shadow: 0 5px 16px rgba(180,100,40,0.28); }
+  .btn-main:hover { background: #7ecafc; box-shadow: 0 5px 16px rgba(180,100,40,0.28); }
 
   .btn-minus {
-    background: #f0e4d0;
-    color: #a0693a;
+    background: #8acdfa;
+    color: #fff;
     padding: 14px 20px;
     font-size: 1.2rem;
     box-shadow: 0 2px 8px rgba(180,140,90,0.10);
   }
-  .btn-minus:hover { background: #e8d5b7; }
+  .btn-minus:hover { background: #b8e1fd; }
 
   .btn-reset {
     background: transparent;
-    color: #c9a97d;
-    border: 1.5px solid #e8d5b7;
+    color: #fff;
+    border: 1.5px solid #8acdfa;
     padding: 8px 24px;
     font-size: 0.78rem;
     letter-spacing: 0.1em;
@@ -123,7 +123,7 @@
     width: 100%;
     border-radius: 50px;
   }
-  .btn-reset:hover { background: #f5ede0; color: #a0693a; }
+  .btn-reset:hover { background: #7ecafc; color: #042b48; }
 
   .ticks {
     display: flex;
@@ -137,14 +137,14 @@
   .tick {
     width: 8px;
     height: 20px;
-    background: #c97d3a;
+    background: #042b48;
     border-radius: 2px;
     opacity: 0.55;
     animation: pop-in 0.18s ease;
   }
   .tick:nth-child(5n) {
     width: 10px;
-    background: #5c3b1e;
+    background: #012038;
     opacity: 0.8;
     transform: rotate(5deg);
   }
@@ -179,13 +179,11 @@
     bump();
   }
 
-  function reset() {
-    if (count === 0) return;
-    if (confirm('Reset row counter to 0?')) {
-      count = 0;
-      localStorage.setItem('knit_rows', 0);
-      render();
-    }
+function reset() {
+  count = 0;
+  localStorage.setItem('knit_rows', 0);
+  render();
+    
   }
 
   function render() {
