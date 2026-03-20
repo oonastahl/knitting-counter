@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knitting Row Counter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #fdf6ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .card {
+    background: #fff9f2;
+    border: 2px solid #e8d5b7;
+    border-radius: 20px;
+    padding: 32px 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
+    box-shadow: 0 4px 24px rgba(180,140,90,0.10);
+    position: relative;
+  }
+
+  .yarn-icon {
+    font-size: 2rem;
+    margin-bottom: 4px;
+    display: block;
+    animation: sway 3s ease-in-out infinite;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: #a0693a;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .count-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: #5c3b1e;
+    line-height: 1;
+    margin-bottom: 6px;
+    transition: transform 0.1s ease;
+  }
+
+  .count-display.bump {
+    transform: scale(1.18);
+  }
+
+  .label {
+    font-size: 0.78rem;
+    color: #c49a6c;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+    font-weight: 400;
+  }
+
+  .btn:active { transform: scale(0.95); }
+
+  .btn-main {
+    background: #c97d3a;
+    color: #fff;
+    padding: 14px 38px;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    box-shadow: 0 3px 12px rgba(180,100,40,0.22);
+    flex: 1;
+  }
+  .btn-main:hover { background: #b56828; box-shadow: 0 5px 16px rgba(180,100,40,0.28); }
+
+  .btn-minus {
+    background: #f0e4d0;
+    color: #a0693a;
+    padding: 14px 20px;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 8px rgba(180,140,90,0.10);
+  }
+  .btn-minus:hover { background: #e8d5b7; }
+
+  .btn-reset {
+    background: transparent;
+    color: #c9a97d;
+    border: 1.5px solid #e8d5b7;
+    padding: 8px 24px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    width: 100%;
+    border-radius: 50px;
+  }
+  .btn-reset:hover { background: #f5ede0; color: #a0693a; }
+
+  .ticks {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-height: 18px;
+    margin-bottom: 18px;
+  }
+
+  .tick {
+    width: 8px;
+    height: 20px;
+    background: #c97d3a;
+    border-radius: 2px;
+    opacity: 0.55;
+    animation: pop-in 0.18s ease;
+  }
+  .tick:nth-child(5n) {
+    width: 10px;
+    background: #5c3b1e;
+    opacity: 0.8;
+    transform: rotate(5deg);
+  }
+  @keyframes pop-in {
+    from { transform: scaleY(0.3); opacity: 0; }
+    to   { transform: scaleY(1); opacity: 0.55; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="yarn-icon">🧶</span>
+  <h1>Row Counter</h1>
+  <div class="count-display" id="count">0</div>
+  <div class="label">rows knitted</div>
+  <div class="ticks" id="ticks"></div>
+  <div class="btn-row">
+    <button class="btn btn-minus" id="minusBtn" onclick="change(-1)" title="Undo last row">−</button>
+    <button class="btn btn-main" onclick="change(1)">+ Add Row</button>
+  </div>
+  <button class="btn btn-reset" onclick="reset()">Reset</button>
+</div>
+
+<script>
+  let count = parseInt(localStorage.getItem('knit_rows') || '0');
+  render();
+
+  function change(delta) {
+    count = Math.max(0, count + delta);
+    localStorage.setItem('knit_rows', count);
+    render();
+    bump();
+  }
+
+  function reset() {
+    if (count === 0) return;
+    if (confirm('Reset row counter to 0?')) {
+      count = 0;
+      localStorage.setItem('knit_rows', 0);
+      render();
+    }
+  }
+
+  function render() {
+    document.getElementById('count').textContent = count;
+    document.getElementById('minusBtn').style.opacity = count === 0 ? '0.35' : '1';
+
+    const ticks = document.getElementById('ticks');
+    ticks.innerHTML = '';
+    const show = Math.min(count, 50);
+    for (let i = 0; i < show; i++) {
+      const d = document.createElement('div');
+      d.className = 'tick';
+      ticks.appendChild(d);
+    }
+    if (count > 50) {
+      const more = document.createElement('div');
+      more.style.cssText = 'font-size:0.7rem;color:#c49a6c;align-self:center;letter-spacing:0.05em;';
+      more.textContent = `+${count - 50} more`;
+      ticks.appendChild(more);
+    }
+  }
+
+  function bump() {
+    const el = document.getElementById('count');
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+    setTimeout(() => el.classList.remove('bump'), 150);
+  }
+</script>
+</body>
+</html>
